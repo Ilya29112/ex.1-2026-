@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Задания - Результаты</title>
+</head>
+
+<body>
+    <h1>Результаты выполнения SQL-запросов</h1>
+
+    {% for id, result in results %}
+    <h3>Задание {{ id }}</h3>
+
+    {% if errors[id] is defined %}
+    <p>Ошибка: {{ errors[id] }}</p>
+    {% else %}
+    {% if result|length > 0 %}
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                {% for key in result[0]|keys %}
+                <th>{{ key }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in result %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Всего записей: {{ result|length }}</p>
+    {% else %}
+    <p>Запрос не вернул данных</p>
+    {% endif %}
+    {% endif %}
+
+    <hr>
+    {% endfor %}
+</body>
+
+</html>
